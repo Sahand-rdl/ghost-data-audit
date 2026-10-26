@@ -1,0 +1,64 @@
+{
+ "records": [
+  {
+   "resource_id": "user_17",
+   "observed_at": "2026-03-10T07:18:00Z",
+   "fields": {
+    "customer_reference": "user_17",
+    "status": "Retained reference",
+    "reference_type": "Customer key",
+    "created": "11 Jan 2024 08:42 UTC",
+    "most_recent_update": "10 Mar 2026 07:18 UTC",
+    "owner_team": "Account Platform",
+    "region": "eu-west",
+    "linked_records_count": "4"
+   }
+  },
+  {
+   "resource_id": "ORD-20263245",
+   "observed_at": null,
+   "fields": {
+    "system": "Orders",
+    "record_reference": "ORD-20263245",
+    "relationship": "Linked to customer",
+    "created": "11 Jan 2024 08:45",
+    "status": "Active"
+   }
+  },
+  {
+   "resource_id": "CS-3245",
+   "observed_at": null,
+   "fields": {
+    "system": "Support",
+    "record_reference": "CS-3245",
+    "relationship": "Linked to customer",
+    "created": "14 Feb 2024 12:16",
+    "status": "Active"
+   }
+  },
+  {
+   "resource_id": "CS-3378",
+   "observed_at": null,
+   "fields": {
+    "system": "Support",
+    "record_reference": "CS-3378",
+    "relationship": "Linked to customer",
+    "created": "03 Jun 2024 09:27",
+    "status": "Active"
+   }
+  },
+  {
+   "resource_id": "FIN-7742",
+   "observed_at": null,
+   "fields": {
+    "system": "Finance",
+    "record_reference": "FIN-7742",
+    "relationship": "Linked to customer",
+    "created": "22 Aug 2024 15:03",
+    "status": "Active"
+   }
+  }
+ ],
+ "captured_at": "2026-03-10T06:00:00Z",
+ "source_file": "deleted_account_reference_20260310.png"
+}

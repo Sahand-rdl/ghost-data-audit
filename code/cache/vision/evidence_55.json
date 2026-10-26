@@ -1,0 +1,24 @@
+{
+ "records": [
+  {
+   "resource_id": "audit_record_003",
+   "observed_at": "2026-08-25T04:03:00Z",
+   "fields": {
+    "customer_reference": "user_03",
+    "event": "Account closure recorded",
+    "actor": "automated account workflow",
+    "recorded": "25 Aug 2026 04:03 UTC",
+    "retention_until": "2027-08-25T04:03:00Z",
+    "journal_partition": "2026-Q3",
+    "record_version": "1",
+    "storage_class": "compliance-ledger",
+    "integrity_seal": "valid",
+    "short_fingerprint": "8f0c…31ad",
+    "journal_reference": "CJX-20260905-0630",
+    "classification": "Internal Restricted"
+   }
+  }
+ ],
+ "captured_at": "2026-09-05T06:30:00Z",
+ "source_file": "security_retention_extract.pdf"
+}

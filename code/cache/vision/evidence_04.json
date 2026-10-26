@@ -1,0 +1,36 @@
+{
+ "records": [
+  {
+   "resource_id": "account_5762",
+   "observed_at": null,
+   "fields": {
+    "full_name": "Haruka Sato",
+    "customer_reference": "user_11",
+    "email": "haruka.s1838@zoho.com",
+    "phone": "+81 90 7610 2507",
+    "signup_channel": "mobile_app",
+    "market": "JP",
+    "preferred_language": "Japanese",
+    "last_contact": "24 Sep 2026 09:14 JST",
+    "default_address": "2-18-4 Kichijoji, Musashino, Tokyo 180-0004",
+    "loyalty_tier": "Silver",
+    "member_since": "12 Jan 2024",
+    "support_reference": "CS-8538",
+    "order_reference": "ORD-20265762",
+    "order_reference_2": "ORD-20265518"
+   }
+  },
+  {
+   "resource_id": "support_9538",
+   "observed_at": null,
+   "fields": {
+    "case_number": "CS-8538",
+    "customer_reference": "user_11",
+    "full_name": "Haruka Sato",
+    "created": "28 Aug"
+   }
+  }
+ ],
+ "captured_at": "2026-09-26T11:00:00Z",
+ "source_file": "account_admin_console_20260926.png"
+}

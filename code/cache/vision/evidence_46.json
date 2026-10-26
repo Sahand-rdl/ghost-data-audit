@@ -1,0 +1,98 @@
+{
+ "records": [
+  {
+   "resource_id": "delivery_confirmation_19.pdf",
+   "observed_at": "2026-02-12T18:42:00Z",
+   "fields": {
+    "name": "delivery_confirmation_19.pdf",
+    "size": "684 KB",
+    "modified_utc": "12 Feb 2026 18:42 UTC",
+    "storage_class": "Standard",
+    "version": "v3",
+    "content_type": "application/pdf",
+    "encryption": "AES-256",
+    "checksum": "e71b6d...",
+    "uploader": "support-service"
+   }
+  },
+  {
+   "resource_id": "delivery_confirmation_20.pdf",
+   "observed_at": null,
+   "fields": {
+    "name": "delivery_confirmation_20.pdf",
+    "size": "712 KB",
+    "modified_utc": "11 Feb 14:17",
+    "storage_class": "Standard",
+    "version": "v1"
+   }
+  },
+  {
+   "resource_id": "return_label_4821.pdf",
+   "observed_at": null,
+   "fields": {
+    "name": "return_label_4821.pdf",
+    "size": "203 KB",
+    "modified_utc": "10 Feb 09:33",
+    "storage_class": "Standard",
+    "version": "v1"
+   }
+  },
+  {
+   "resource_id": "return_label_4876.pdf",
+   "observed_at": null,
+   "fields": {
+    "name": "return_label_4876.pdf",
+    "size": "198 KB",
+    "modified_utc": "11 Feb 16:05",
+    "storage_class": "Standard",
+    "version": "v2"
+   }
+  },
+  {
+   "resource_id": "invoice_NS-10493.pdf",
+   "observed_at": null,
+   "fields": {
+    "name": "invoice_NS-10493.pdf",
+    "size": "318 KB",
+    "modified_utc": "10 Feb 11:21",
+    "storage_class": "Standard",
+    "version": "v1"
+   }
+  },
+  {
+   "resource_id": "parcel_damage_7713.jpg",
+   "observed_at": null,
+   "fields": {
+    "name": "parcel_damage_7713.jpg",
+    "size": "2.4 MB",
+    "modified_utc": "12 Feb 10:08",
+    "storage_class": "Standard",
+    "version": "v1"
+   }
+  },
+  {
+   "resource_id": "customer_export_2026-02-10.zip",
+   "observed_at": null,
+   "fields": {
+    "name": "customer_export_2026-02-10.zip",
+    "size": "128 MB",
+    "modified_utc": "10 Feb 23:14",
+    "storage_class": "Standard",
+    "version": "v1"
+   }
+  },
+  {
+   "resource_id": "customer_export_2026-02-12.zip",
+   "observed_at": null,
+   "fields": {
+    "name": "customer_export_2026-02-12.zip",
+    "size": "131 MB",
+    "modified_utc": "12 Feb 21:56",
+    "storage_class": "Standard",
+    "version": "v1"
+   }
+  }
+ ],
+ "captured_at": "2026-02-13T08:00:00Z",
+ "source_file": "object_storage_browser_20260213.png"
+}

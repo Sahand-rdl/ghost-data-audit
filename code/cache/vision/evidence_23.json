@@ -1,0 +1,51 @@
+{
+ "records": [
+  {
+   "resource_id": "export_1261",
+   "observed_at": null,
+   "fields": {
+    "file_name": "customer_export_1261.zip",
+    "email": "marcus.lee@northstar.shop",
+    "status": "Collecting",
+    "created": "20 Jun 14:18 UTC"
+   }
+  },
+  {
+   "resource_id": "export_1260",
+   "observed_at": "2026-06-18T06:42:00Z",
+   "fields": {
+    "file_name": "customer_export_1260.zip",
+    "email": "ingrid.dahl@outlook.com",
+    "status": "Ready",
+    "created": "18 Jun 2026 06:42 UTC",
+    "expires": "25 Jun 2026 06:42 UTC",
+    "size": "18.4 MB",
+    "checksum": "SHA-256 · 41ca09...",
+    "download_count": "0",
+    "included": "Profile · Orders · Saved addresses"
+   }
+  },
+  {
+   "resource_id": "export_1259",
+   "observed_at": null,
+   "fields": {
+    "file_name": "customer_export_1259.zip",
+    "email": "sara.kim@northstar.shop",
+    "status": "Packaging",
+    "created": "17 Jun 11:03 UTC"
+   }
+  },
+  {
+   "resource_id": "export_1258",
+   "observed_at": null,
+   "fields": {
+    "file_name": "customer_export_1258.zip",
+    "email": "daniel.park@northstar.shop",
+    "status": "Ready",
+    "created": "16 Jun 09:27 UTC"
+   }
+  }
+ ],
+ "captured_at": "2026-06-18T12:00:00Z",
+ "source_file": "customer_export_console_20260618.png"
+}

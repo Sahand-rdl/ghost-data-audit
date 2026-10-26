@@ -1,0 +1,36 @@
+{
+ "records": [
+  {
+   "resource_id": "data_flow_1121",
+   "observed_at": "2026-08-07T07:59:42Z",
+   "fields": {
+    "connector": "data_flow_1121",
+    "destination": "customer_analytics_warehouse",
+    "selector": "jain.aditi@gmail.com",
+    "email": "jain.aditi@gmail.com",
+    "mode": "Continuous",
+    "events_per_hour": "1,284",
+    "last_contact": "07:59:42",
+    "status": "Healthy",
+    "owner": "Data Platform",
+    "sync_mode": "Continuous sync",
+    "last_response": "200 OK · 1.8 s"
+   }
+  },
+  {
+   "resource_id": "data_flow_9846",
+   "observed_at": "2026-08-07T07:59:36Z",
+   "fields": {
+    "connector": "data_flow_9846",
+    "destination": "customer_analytics_warehouse",
+    "selector": "lucia-torres@gmail.com",
+    "email": "lucia-torres@gmail.com",
+    "mode": "Continuous",
+    "events_per_hour": "842",
+    "last_contact": "07:59:36"
+   }
+  }
+ ],
+ "captured_at": "2026-08-07T08:00:00Z",
+ "source_file": "connector_management_console_20260807.png"
+}

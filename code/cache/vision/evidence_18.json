@@ -1,0 +1,25 @@
+{
+ "records": [
+  {
+   "resource_id": "user_18",
+   "observed_at": null,
+   "fields": {
+    "full_name": "Ingrid Dahl",
+    "customer_reference": "user_18",
+    "email": "ingrid.dahl@outlook.com",
+    "statement_number": "NST-2026-0718-1842",
+    "order_number": "ORD-20261260",
+    "item": "Smart desk lamp, SKU LAMP-SD-04, quantity 1, subtotal EUR 54.95, shipping EUR 4.99, tax EUR 11.99, total EUR 71.93",
+    "payment": "Visa ending 4821",
+    "billing_status": "paid",
+    "order_date": "08 Jul 2026",
+    "dispatched": "10 Jul",
+    "delivered": "14 Jul",
+    "delivery_address": "24 Fjordgata, 7010 Trondheim, Norway",
+    "timeline": "order placed, payment authorised, warehouse packed, carrier collected, delivered"
+   }
+  }
+ ],
+ "captured_at": "2026-07-18T11:00:00Z",
+ "source_file": "account_history_report_20260718.pdf"
+}

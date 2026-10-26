@@ -1,0 +1,37 @@
+{
+ "records": [
+  {
+   "resource_id": "support_001",
+   "observed_at": "2026-06-18T10:24:00Z",
+   "fields": {
+    "customer_reference": "CS-4827",
+    "ticket_number": "CS-4827",
+    "full_name": "Priya Raman",
+    "email": "priya.raman@gmail.com",
+    "phone": "+91 98765 73142",
+    "order_number": "ORD-20264827",
+    "preferred_contact": "SMS",
+    "received": "18 Jun 2026",
+    "submitted": "18 Jun 2026 10:24 UTC",
+    "customer_request": "change apartment number from 14B to 18B and call before delivery",
+    "product": "Stainless steel water bottle, quantity 2",
+    "carrier": "SwiftShip"
+   }
+  },
+  {
+   "resource_id": "delivery_address_correction.pdf",
+   "observed_at": "2026-09-12T07:30:00Z",
+   "fields": {
+    "file_name": "delivery_address_correction.pdf",
+    "file_size": "312 KB",
+    "ticket_number": "CS-4827",
+    "region": "ap-south",
+    "uploader": "customer",
+    "captured": "12 Sep 2026 07:30 UTC",
+    "checksum_prefix": "c90a42"
+   }
+  }
+ ],
+ "captured_at": "2026-09-12T07:30:00Z",
+ "source_file": "delivery_correction_attachment.pdf"
+}

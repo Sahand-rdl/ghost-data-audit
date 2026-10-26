@@ -1,0 +1,27 @@
+{
+ "records": [
+  {
+   "resource_id": "support_1034",
+   "observed_at": null,
+   "fields": {
+    "ticket_number": "CS-5034",
+    "subject": "Where is my delivery?",
+    "full_name": "Kofi Agyeman",
+    "email": "kagyeman8947@fastmail.com",
+    "priority": "Normal",
+    "sla": "01:42",
+    "assigned_agent": "Maya Chen",
+    "tags": "Delivery · Tracking · Order update",
+    "order_number": "ORD-20265034",
+    "order_status": "In transit",
+    "product": "Running shoes",
+    "carrier": "SwiftShip",
+    "tracking_number": "SWF-884103",
+    "expected_delivery": "26 May 2026",
+    "conversation_records": "4"
+   }
+  }
+ ],
+ "captured_at": "2026-05-24T07:00:00Z",
+ "source_file": "support_ticket_console_20260524.png"
+}

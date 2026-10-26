@@ -1,0 +1,20 @@
+{
+ "records": [
+  {
+   "resource_id": "analytics_7438",
+   "observed_at": null,
+   "fields": {
+    "full_name": "Omar Darwish",
+    "customer_reference": "user_20",
+    "email": "darwish.omar@icloud.com",
+    "market": "AE",
+    "audience": "Returning shopper",
+    "interest": "Coffee & dining",
+    "last_activity": "13 Jul 2026 14:22 UTC",
+    "first_seen": "21 Apr 2026 09:14 UTC"
+   }
+  }
+ ],
+ "captured_at": "2026-07-13T10:00:00Z",
+ "source_file": "analytics_profile_view_20260713.png"
+}

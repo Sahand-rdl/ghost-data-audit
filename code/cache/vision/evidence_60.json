@@ -1,0 +1,27 @@
+{
+ "records": [
+  {
+   "resource_id": "marketing_001",
+   "observed_at": "2026-09-15T23:40:00Z",
+   "fields": {
+    "full_name": "Soo-jin Park",
+    "email": "sj.park@naver.com",
+    "phone": "+82 10-5837-9451",
+    "status": "Live",
+    "market": "South Korea",
+    "language": "Korean",
+    "email_opt_in": "Yes",
+    "sms_opt_in": "No",
+    "last_refreshed": "15 Sep 2026 23:40 UTC",
+    "audience": "Returning customers — East Asia",
+    "segments": "Repeat customer · Home & lifestyle · Mobile shopper",
+    "preferred_categories": "Desk accessories · Drinkware",
+    "last_campaign": "Autumn offers",
+    "open_rate": "32.4%",
+    "click_rate": "6.8%"
+   }
+  }
+ ],
+ "captured_at": "2026-09-16T07:20:00Z",
+ "source_file": "marketing_profile_console.png"
+}

@@ -1,0 +1,59 @@
+{
+ "records": [
+  {
+   "resource_id": "backup_9291",
+   "observed_at": "2026-04-26T02:00:00Z",
+   "fields": {
+    "account": "bluepeakco@outlook.com",
+    "region": "ap-southeast-1",
+    "created": "26 Apr 02:00",
+    "size": "102.3 GB",
+    "encryption": "AES-256",
+    "tier": "Archive"
+   }
+  },
+  {
+   "resource_id": "backup_9288",
+   "observed_at": "2026-04-26T02:00:00Z",
+   "fields": {
+    "account": "miller.logistics@company.com",
+    "region": "us-west-2",
+    "created": "26 Apr 02:00",
+    "size": "67.1 GB",
+    "encryption": "AES-256",
+    "tier": "Archive"
+   }
+  },
+  {
+   "resource_id": "backup_9287",
+   "observed_at": "2026-04-26T02:00:00Z",
+   "fields": {
+    "account": "areed1433@gmail.com",
+    "email": "areed1433@gmail.com",
+    "path": "s3://northstar-backups/customer-platform/weekly/segment-42-20260426.tar.zst",
+    "region": "eu-west-1",
+    "created": "26 Apr 2026 02:00 UTC",
+    "size": "84.7 GB",
+    "encryption": "AES-256",
+    "tier": "Archive",
+    "checksum": "Verified",
+    "last_drill": "29 Mar 2026",
+    "retention_until": "26 Jul 2026"
+   }
+  },
+  {
+   "resource_id": "backup_9286",
+   "observed_at": "2026-04-26T02:00:00Z",
+   "fields": {
+    "account": "summit-retail@company.com",
+    "region": "us-east-1",
+    "created": "26 Apr 02:00",
+    "size": "91.4 GB",
+    "encryption": "AES-256",
+    "tier": "Archive"
+   }
+  }
+ ],
+ "captured_at": "2026-04-29T09:00:00Z",
+ "source_file": "backup_restore_console_20260429.png"
+}

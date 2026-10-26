@@ -1,0 +1,84 @@
+{
+ "records": [
+  {
+   "resource_id": "ORD-20264118",
+   "observed_at": null,
+   "fields": {
+    "order_reference": "ORD-20264118",
+    "customer_reference": "user_08",
+    "case_type": "Card dispute",
+    "order_date": "04 May 2026",
+    "amount": "USD 184.20",
+    "retention_until": "04 May 2033",
+    "owner_initials": "AR"
+   }
+  },
+  {
+   "resource_id": "ORD-20264207",
+   "observed_at": null,
+   "fields": {
+    "order_reference": "ORD-20264207",
+    "customer_reference": "user_12",
+    "case_type": "Tax correction",
+    "order_date": "09 May 2026",
+    "amount": "EUR 72.40",
+    "retention_until": "09 May 2033",
+    "owner_initials": "ML"
+   }
+  },
+  {
+   "resource_id": "ORD-20264319",
+   "observed_at": null,
+   "fields": {
+    "order_reference": "ORD-20264319",
+    "customer_reference": "user_17",
+    "case_type": "Chargeback",
+    "order_date": "14 May 2026",
+    "amount": "GBP 219.00",
+    "retention_until": "14 May 2033",
+    "owner_initials": "SK"
+   }
+  },
+  {
+   "resource_id": "ORD-20264402",
+   "observed_at": null,
+   "fields": {
+    "order_reference": "ORD-20264402",
+    "customer_reference": "user_21",
+    "case_type": "Invoice inquiry",
+    "order_date": "18 May 2026",
+    "amount": "CAD 96.55",
+    "retention_until": "18 May 2033",
+    "owner_initials": "AR"
+   }
+  },
+  {
+   "resource_id": "ORD-20264511",
+   "observed_at": null,
+   "fields": {
+    "order_reference": "ORD-20264511",
+    "customer_reference": "user_24",
+    "case_type": "Card dispute",
+    "order_date": "23 May 2026",
+    "amount": "AUD 311.80",
+    "retention_until": "23 May 2033",
+    "owner_initials": "ML"
+   }
+  },
+  {
+   "resource_id": "ORD-20264600",
+   "observed_at": null,
+   "fields": {
+    "order_reference": "ORD-20264600",
+    "customer_reference": "user_29",
+    "case_type": "Tax record",
+    "order_date": "28 May 2026",
+    "amount": "USD 48.75",
+    "retention_until": "28 May 2033",
+    "owner_initials": "SK"
+   }
+  }
+ ],
+ "captured_at": "2026-05-29T08:00:00Z",
+ "source_file": "legal_retention_register_20260529.pdf"
+}
