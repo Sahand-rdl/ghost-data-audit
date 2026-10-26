@@ -1,157 +1,99 @@
-# HackerRank Orchestrate - October 2026
+# Ghost Data Still Exists — deletion-audit agent
 
-## Ghost Data Still Exists
+Audits whether a user's personal data was really deleted and writes `output.csv`
+(`case_id,deletion_status,steps_json`) for every request in `dataset/deletion_requests.csv`.
 
-Build an AI agent that audits whether a user's personal data was actually deleted.
-
-A deletion workflow may report **Complete** while data still exists in databases, logs, support attachments, exports, search indexes, archives, or backups. Sync and restore processes may also bring deleted data back.
-
-For each request, the agent must first determine whether deletion was actually requested. It then returns `COMPLETE`, `INCOMPLETE`, or `NOT_APPLICABLE`, reports any remaining data or recreation risk, and produces the ordered remediation and verification steps required to finish an authorized deletion safely.
-
-Read [`problem_statement.md`](./problem_statement.md) for the complete challenge contract.
-
----
-
-## Quick Start
-
-Clone the repository and move into the project directory:
+## Run
 
 ```bash
-git clone https://github.com/interviewstreet/hackerrank-orchestrate-october26.git
-cd hackerrank-orchestrate-october26
+# Python 3.9+, standard library only (no pip install needed)
+echo "API_KEY=<your Anthropic key>" > .env      # or export API_KEY=...
+python3 code/main.py                            # full run → ./output.csv + code/evaluation/usage_report.md
+python3 code/main.py --no-llm                   # fully offline (keyword intent fallback)
+python3 code/evaluation/main.py --llm           # score on the 32 public samples
+python3 code/evaluation/custom_cases.py         # our extra evaluation cases
+python3 code/evaluation/validate_output.py      # submission contract checks on output.csv
 ```
 
-Start your AI coding tool from the **repository root** so it automatically reads [`AGENTS.md`](./AGENTS.md) and logs your session turns to `log.txt` in the root directory.
+## Architecture — "the model classifies, code decides"
 
-Build your solution in `code/main.py`, or use another language and document its setup and run command clearly in your README.
-
-Your solution must:
-
-- Read the input files from `dataset/`
-- Generate one prediction row for every request in `dataset/deletion_requests.csv`
-- Write the final predictions to `output.csv` in the repository root
-
-Run the starter Python entry point with:
-
-```bash
-python3 code/main.py
+```
+vision.py    once per artifact: claude-sonnet-5-5 transcribes screenshots/PDFs into JSON records (cached)
+request ──► intent.py (claude-haiku-5-5, keyword fallback) ──► NOT_APPLICABLE → []
+                │ deletion authorized
+                ▼
+evidence.py  every JSON / log (5 layouts) / SQLite snapshot / handover text / vision extract → one observation table
+             (file_id, observed_at, system, resource_id, identifiers, present, PII, enabled, restore_allowed)
+engine.py    1. identity: current + historical emails (user_audit_log) + sha256 email hashes + user_id
+             2. linkage: identifiers in evidence, data-catalog links, deletion-worker activity windows,
+                global account assignment for accounts with no identifier anywhere
+             3. state at audit_at: newest observation ≤ audit_at (workflow results are claims, never proof)
+             4. policy: deletion_rules.csv per category (DELETE / REDACT / ANONYMIZE / RETAIN / tombstone,
+                data flows → DISABLE, restorable backups → BLOCK_RESTORE)
+             5. steps: findings → remediation → verification, ordered by operation table, system_id, resource_id
+main.py      orchestration, per-case try/except fallback (never drops a row), exact-schema CSV writer
+llm.py       stdlib Anthropic client: sha256 disk cache, retry/backoff, token + cost accounting → usage_report.md
+prompts/     intent.md, vision.md (prompts kept in Markdown so they are reviewable)
 ```
 
-The blank template at `dataset/output.csv` is provided as a reference. Your final generated file for submission must be the root-level `output.csv`.
+Why hybrid: decisions must be reproducible, ordered and grounded in real IDs. LLMs never emit IDs or statuses,
+so they cannot hallucinate evidence. Cost for the full run: ≈ $0.64 (see `code/evaluation/usage_report.md`).
+Reproducibility: responses are cached by request hash, so reruns are byte-identical (verified: 3 runs, same md5).
 
+Results on the public samples: status 100%, exact row match 62.5%, step F1 0.950, field 0.892, sequence 100%
+(details and failure analysis: `code/evaluation/evaluation_report.md`).
 
-## Dataset
+## Design decisions, experiments and why we took each turn
 
-All participant-facing files are in `dataset/`:
+Full metrics and per-iteration tables: `code/evaluation/evaluation_report.md`. Token/cost: `code/evaluation/usage_report.md`.
 
-| File | Contents |
-| --- | --- |
-| `deletion_requests.csv` | 518 requests |
-| `sample_deletion_requests.csv` | 32 sample requests |
-| `sample_output.csv` | Correct sample answers |
-| `user_identities.csv` | Current user identities |
-| `user_audit_log.csv` | Historical identity changes |
-| `system_activity.csv` | Activity across services and data processes |
-| `deletion_rules.csv` | Required treatment for each data category |
-| `evidence_files.csv` | Manifest of supplied evidence files |
-| `output.csv` | Blank output template |
+### Starting strategy (planned before coding, from our June/August hackathons and the winning solutions)
+- **Model describes / classifies, code decides.** In June the LLM wrote verdicts and invented image IDs; in August it
+  invented evidence IDs. Here the LLM never emits a status, an ID, or an order: statuses and steps come from
+  deterministic, testable code, so they are reproducible and grounded in participant-visible evidence.
+- **Never drop a row** (per-case fallback), **exact-schema writer**, **disk cache + token/cost accounting**, honest
+  evaluation with failures listed — all lessons from previous code-zip scores.
+- **Hybrid model use:** `claude-haiku-5-5` for request intent (multilingual), `claude-sonnet-5-5` only where text
+  parsing cannot reach (screenshots/PDFs). Planned Sonnet "adjudication" of low-confidence cases was never needed.
 
-Evidence is stored under `dataset/evidence/` and may include PDFs, images, logs, JSON, plain text, or SQL snapshot exports. SQL captures may contain a primary database, regional replicas, a reporting replica, or a failover replica so replication drift can be investigated directly. The `.sql` files are readable as text and executable with SQLite.
+### What differs from the initial plan, and why
+| Planned | Final | Reason |
+|---|---|---|
+| Anthropic SDK | stdlib `urllib` client (`code/llm.py`) | SDK not installed; zero dependencies is more reproducible |
+| Sonnet adjudicates uncertain cases | Sonnet only transcribes 15 images/PDFs once | decisions never needed a model; multimodal evidence was the real gap (status 96.9% → 100%) |
+| Link evidence by identifiers | identifiers + email hashes + data-catalog aliases + deletion-worker timing + claim-matched account assignment | some accounts/analytics carry no identifier anywhere in the evidence |
+| "Newest observation wins" | newest *direct* observation wins; "absent from snapshot" only when nothing observes the record | a replica still holding a record means it is not deleted (replication drift) |
+| Validation as a final checklist | `validate_output.py` run every iteration | it caught a contract error (case_61 `COMPLETE []`) after we believed the output was clean |
 
-Only `deletion_requests.csv` requires answers. The other files provide evidence and context.
+### Experiments, including the ones we rejected (32 public samples)
+| Experiment | Result | Decision |
+|---|---|---|
+| Intent: keyword rules vs Haiku | 0 / 550 disagreements | Haiku primary, keywords as offline fallback and cross-check |
+| Vision extraction off vs on | status 96.9% → 100% | kept |
+| Deletion-worker timing linkage off vs on | F1 0.914 vs 0.910, field 0.858 vs 0.876 | kept (recall) |
+| Exposure filter on all records vs timing-linked only | F1 0.932 but case_61 broke vs F1 0.924, 0 errors | timing-linked only — general rule over fitting one sample |
+| Linkage grid: after-account vs request-window, ± claim matching, union | after-account + claim match best (F1 0.948, exact 59.4%); request-window 0.922–0.937; union 0.940 | **rejected** request-window and union |
+| Claim matching hard vs soft | hard dropped hand-crafted cases 06/08 accounts | soft (falls back when nothing matches) |
+| Determinism: 2 LLM runs + 1 `--no-llm` run | byte-identical (same md5) | responses cached by request hash |
 
----
+### Failures we hit and how they were fixed (chronological)
+1. Typo in a verify operation sent most cases to the fallback row → fixed; status 81% → 81%, F1 0.54 → 0.76.
+2. Readback logs use `rb-` trace ids, so lookup keys never joined result lines → regex fix (status → 90.6%).
+3. Accounts with no identifier anywhere → global assignment of deletion-worker submissions to requests.
+4. Snapshot "absence" overrode a replica that still had the record → absence only without direct observation (96.9%).
+5. Haiku HTTP 400 (`temperature` deprecated on 5.x) and empty replies (thinking consumed a 60-token budget) →
+   removed temperature, budget 1024, empty replies never cached.
+6. Screenshot label "System: Account Platform" overrode `identity_service` → only known system ids accepted.
+7. A `cache_lookup result=miss` log line in the same trace marked retained audit records absent → infrastructure
+   noise events excluded (exact match 59.4% → 62.5%).
 
-## Output
+### Deliberately not done (to avoid overfitting the 32 samples)
+- Pairing identifier-less analytics profiles to requests inside a shared deletion batch: the evidence carries no
+  distinguishing signal (order differs per record type, all identifiers null); a pairing rule would be a guess.
+- Special-casing hand-crafted samples 04/07/17 (e.g. dropping catalog-confirmed records the samples omit).
+- Citations whose log/snapshot *entry* precedes `audit_at` inside a later-exported file (12 cases) are kept, matching
+  the samples' own behaviour; the validator reports them as warnings.
 
-Create `output.csv` with these columns in this exact order:
-
-```text
-case_id,deletion_status,steps_json
-```
-
-Produce exactly one row per request. `deletion_status` is `COMPLETE`, `INCOMPLETE`, or `NOT_APPLICABLE`. `steps_json` is an ordered JSON array containing findings, remediation actions, and verification checks. Use an empty array (`[]`) for `NOT_APPLICABLE`. Evidence references may be a `file_id`, `activity_id`, or `audit_id`. Determine the resource state at `audit_at` from the available evidence; reported workflow statuses and operation results are claims. Use `dataset/sample_output.csv` as the format reference.
-
-The final file must contain 518 data rows sorted by `case_id` (plus the header row). The grader parses `steps_json` as JSON, so object-key order and whitespace do not matter; array order does. Order findings, remediation, and verification in that phase order. Within a phase, follow the operation order in the problem statement, then sort by `system_id` and `resource_id`.
-
----
-
-## Evaluation
-
-`output.csv` will be compared with hidden canonical answers. Scoring considers:
-
-- deletion assessment accuracy;
-- current and historical identity resolution;
-- discovery of remaining data and recreation risks;
-- correct policy application and evidence references; and
-- completeness and ordering of remediation and verification steps.
-
-Your `code.zip` must include:
-
-```text
-code/evaluation/evaluation_report.md
-code/evaluation/usage_report.md
-```
-
-- `evaluation_report.md` must cover case, row, field, and sequence accuracy, at least three additional evaluation cases created by you, failures found, and improvements made.
-- `usage_report.md` must cover the final full-dataset run, including model providers and names, model calls, input and output tokens, total and average tokens per request, and estimated total and per-request cost. Include per-model and overall totals when using multiple models.
-
-**Important:** Place `evaluation_report.md` and `usage_report.md` inside `code/evaluation/` (matching `code/evaluation/main.py` in this starter layout), write your complete evaluation metrics, custom evaluation test cases, and token/cost breakdowns directly inside those Markdown files, and keep prompts in source code or Markdown files. Automated code evaluation ignores raw data files (`.csv`, `.tsv`, `.json`, `.jsonl`, `.sql`, `.log`), so content stored only in those formats will not be visible to the code judge or AI interviewer.
-
----
-
-## Chat Transcript
-
-This repository includes [`AGENTS.md`](./AGENTS.md), which instructs compatible AI coding tools to append conversation summaries to `log.txt` in the repository root:
-
-| Platform | Path |
-| --- | --- |
-| macOS / Linux | `<repo root>/log.txt` |
-| Windows | `<repo root>\log.txt` |
-
-- Always launch your AI coding agent from the repository root (or explicitly ask it to read `./AGENTS.md` first) so every turn is logged to `log.txt` with the required `User Prompt`, `Agent Response Summary`, `Actions`, and `Context` sections.
-- Upload `log.txt` directly as your `chat_transcript` submission on HackerRank.
-- Do not include API keys, tokens, credentials, or secrets in prompts, code, configuration, or `log.txt`.
-
----
-
-## Packaging `code.zip` and Submission
-
-| Item | Description |
-| --- | --- |
-| `code.zip` | Runnable solution, prompts, configuration, `README.md`, and `evaluation/` reports |
-| `output.csv` | One answer row for each of the 518 requests in `dataset/deletion_requests.csv` |
-| `chat_transcript` | The root `log.txt` file generated by your coding agent |
-| AI interview | Live explanation of your architecture, approach, and evaluation |
-
-You may use any programming language, model, framework, or retrieval approach. Include clear setup and execution instructions in `README.md` inside `code.zip`.
-
-To package `code.zip` from the repository root without bundling the dataset:
-
-**macOS / Linux:**
-
-```bash
-zip -r code.zip README.md code -x "*/__pycache__/*" "*/.venv/*" "*/venv/*" "*/node_modules/*" "*/.git/*" "*/.DS_Store"
-```
-
-**Windows (PowerShell):**
-
-```powershell
-Compress-Archive -Path README.md, code -DestinationPath code.zip -Force
-```
-
-When packaging `code.zip`:
-
-- Keep your evaluation reports in `code/evaluation/` so they are bundled automatically with `code` (or add `evaluation` to the archive command above if you placed them in a top-level `evaluation/` directory).
-- Do **not** include `dataset/`, virtual environments (`.venv`, `venv`, `node_modules`), or build caches (`__pycache__`). On Windows, keep `.venv` at the repository root (outside `code/`) and remove any `code/__pycache__` folders before running `Compress-Archive`.
-- Do **not** include nested archives (`.zip`, `.tar`, `.gz`, `.tgz`, `.7z`, `.rar`) inside `code.zip` — submissions containing nested archive files will be rejected.
-
-Before submitting, confirm that:
-
-- `output.csv` has the exact header `case_id,deletion_status,steps_json` and contains all 518 data rows sorted by `case_id`;
-- every `steps_json` value is a valid JSON array with consecutive step numbers starting at `1`;
-- findings cite valid evidence IDs, and `COMPLETE` verification steps cite evidence proving the current state;
-- proposed remediation and future verification steps use an empty `evidence_id` (`""`);
-- `code.zip` includes your runnable code, `README.md`, `code/evaluation/evaluation_report.md`, and `code/evaluation/usage_report.md`;
-- `log.txt` follows the `AGENTS.md` turn format and is uploaded to the `chat_transcript` slot; and
-- no API keys, credentials, real personal data, or sensitive configuration values are included.
+### Final results (samples)
+Status 100% · exact row match 62.5% · step F1 0.950 · field 0.892 · sequence 100% · 4/4 custom cases ·
+518-row output with 0 contract errors · full run ≈ $0.64 (≈ $0.0012 per request).
