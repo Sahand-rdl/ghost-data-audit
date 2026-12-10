@@ -1,7 +1,13 @@
 # Ghost Data Still Exists — deletion-audit agent
 
 Audits whether a user's personal data was really deleted and writes `output.csv`
-(`case_id,deletion_status,steps_json`) for every request in `dataset/deletion_requests.csv`.
+(`case_id,deletion_status,steps_json`) for every request in `dataset/deletion_requests.csv`. Built for the **HackerRank Orchestrate** hackathon (October 2026).
+
+## 🥉 Hackathon Award
+
+> **Bronze Medal Winner** — Ranked **#295 / 4,094** (**Top 8%**) of participants (awarded to the top 15%).
+
+![HackerRank Orchestrate Certificate](./hackerrank-orchestrate-october26.gif)
 
 ## Run
 
